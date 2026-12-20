@@ -5,5 +5,6 @@
     ./greetd.nix
     ./networking
     ./virtualization
+    ./development.nix
   ];
 }
