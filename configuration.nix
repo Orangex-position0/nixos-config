@@ -5,9 +5,10 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
+  imports = [
+      # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./modules
     ];
 
   # ========== Bootloader ==========
@@ -64,6 +65,7 @@
   environment.systemPackages = with pkgs; [
     vim
     git
+    gh
     curl
     wget
     fastfetch
