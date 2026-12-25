@@ -1,0 +1,52 @@
+# NixOS configuration
+
+[简体中文](README.zh-CN.md)
+
+A personal NixOS Flake for a Niri and Noctalia desktop. It is a reference for readers who want to reuse desktop and development modules across machines while keeping hardware and networking settings local to each host.
+
+**Verified host:** `nixos-utm`, an `aarch64-linux` guest running in UTM on Apple Silicon macOS. Flake discovery, dry activation, and system activation passed on this guest. A fresh SSH login and HTTPS requests through the host's Clash Verge proxy also succeeded. VMware is a future target.
+
+## Read the configuration
+
+| Path | What it owns |
+| --- | --- |
+| [`flake.nix`](flake.nix) and [`flake.lock`](flake.lock) | Host registration, pinned inputs, and Noctalia Cachix settings |
+| [`hosts/utm/default.nix`](hosts/utm/default.nix) | The UTM hostname and module imports |
+| [`hosts/utm/hardware-configuration.nix`](hosts/utm/hardware-configuration.nix) and [`hosts/utm/proxy.nix`](hosts/utm/proxy.nix) | The UTM guest's disks, hardware profile, and proxy |
+| [`configuration.nix`](configuration.nix) and [`modules/default.nix`](modules/default.nix) | Shared system policy and module entry point |
+| [`modules/desktop/`](modules/desktop/), [`modules/dev/`](modules/dev/), and [`modules/networking/`](modules/networking/) | Desktop and input method, development tools, and NetworkManager |
+| [`modules/noctalia.nix`](modules/noctalia.nix) and [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia and UTM guest integration |
+
+## Adapt it to your machine
+
+1. Start from an existing NixOS installation. Use the hardware configuration generated on your own machine and review its boot settings before deploying. The checked-in UTM file contains the original guest's disk UUIDs.
+2. Review the user and SSH settings in `configuration.nix`. The current configuration enables password-based SSH. Keep your installed system's `system.stateVersion` when adapting this repository to it.
+3. Review the host's proxy import. The UTM profile points to `http://192.168.64.1:7897`, the author's macOS Clash Verge endpoint. Replace it with an endpoint reachable from your guest, or omit the proxy module if your host does not need one.
+4. Add any new Nix files to Git before evaluating a Git-backed Flake.
+
+## Validate and deploy
+
+Run these commands on the NixOS guest. They assume the configuration is checked out at `/etc/nixos` and you are using the `nixos-utm` output. For a new host, substitute its output name.
+
+```bash
+sudo -E nix flake show /etc/nixos
+sudo -EH nixos-rebuild dry-activate --flake /etc/nixos#nixos-utm
+```
+
+The first command lists `nixosConfigurations.nixos-utm`. The second builds the system and previews activation. After reviewing the preview, apply the configuration with:
+
+```bash
+sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
+```
+
+After switching a remote guest, open a fresh SSH connection. If the host uses a proxy, test an HTTPS request from inside the guest.
+
+## Add a host
+
+Create `hosts/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep VMware-specific settings in that host's imports when adding VMware support.
+
+For changes to the repository, see [AGENTS.md](AGENTS.md) for module boundaries and validation steps. Report exposed credentials privately to the maintainer.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
