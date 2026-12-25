@@ -1,14 +1,12 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
+  services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true;
 
-  # Workaround for session detection
-  systemd.services.spice-vdagentd.serviceConfig.ExecStart =
-    lib.mkForce "${pkgs.spice-vdagent}/bin/spice-vdagentd -X";
-
   environment.systemPackages = with pkgs; [
-    wl-clipboard
-    xclip
+    wl-clipboard       # Wayland clipboard 
+    xclip              # X11 clipboard test
+    xwayland-satellite # X11 and Wayland compatible layer
   ];
 }

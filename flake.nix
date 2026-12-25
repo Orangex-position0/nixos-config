@@ -18,7 +18,7 @@
   };
 
   outputs = inputs@{ self, nixpkgs, ... }: {
-    nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.nixos-utm = nixpkgs.lib.nixosSystem {
       system = "aarch64-linux";
 
       specialArgs = {
@@ -26,7 +26,7 @@
       };
 
       modules = [
-        ./configuration.nix
+	./hosts/utm
       ];
     };
   };

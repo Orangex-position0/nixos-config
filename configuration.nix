@@ -6,8 +6,6 @@
 
 {
   imports = [
-      # Include the results of the hardware scan.
-      ./hardware-configuration.nix
       ./modules
     ];
 
@@ -15,11 +13,9 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  # do not need to keep too much generations
+  boot.loader.systemd-boot.configurationLimit = 10;
 
-  # ========== Network ==========
-  networking.hostName = "nixos-vm"; # Define your hostname.
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
 
   # ========== Timezone ==========
   time.timeZone = "Asia/Shanghai";
@@ -44,9 +40,7 @@
   nixpkgs.config.allowUnfree = true;
 
   
-  # ========== Virtualization ==========
-  services.qemuGuest.enable = true;
-  services.spice-vdagentd.enable = true;
+  # ========== Graphics ==========
   hardware.graphics.enable = true;
 
   # ========== SSH ==========
@@ -79,14 +73,11 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 30d";
+    options = "--delete-older-than 7d";
   };
   
   nix.settings.auto-optimise-store = true;
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Select internationalisation properties.
   # i18n.defaultLocale = "en_US.UTF-8";

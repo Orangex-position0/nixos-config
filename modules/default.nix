@@ -1,10 +1,10 @@
 {
   imports = [
-    ./desktop.nix
+    ./desktop
     ./noctalia.nix
     ./greetd.nix
     ./networking
-    ./virtualization
     ./development.nix
+    ./dev
   ];
 }
