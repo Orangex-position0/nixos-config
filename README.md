@@ -15,7 +15,7 @@ A personal NixOS Flake for a Niri and Noctalia desktop. It is a reference for re
 | [`hosts/utm/hardware-configuration.nix`](hosts/utm/hardware-configuration.nix) and [`hosts/utm/proxy.nix`](hosts/utm/proxy.nix) | The UTM guest's disks, hardware profile, and proxy |
 | [`configuration.nix`](configuration.nix) and [`modules/default.nix`](modules/default.nix) | Shared system policy and module entry point |
 | [`modules/desktop/`](modules/desktop/), [`modules/dev/`](modules/dev/), and [`modules/networking/`](modules/networking/) | Desktop and input method, development tools, and NetworkManager |
-| [`modules/noctalia.nix`](modules/noctalia.nix) and [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia and UTM guest integration |
+| [`modules/noctalia.nix`](modules/noctalia.nix) and [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia and UTM guest integration, including the Niri-session clipboard bridge |
 
 ## Adapt it to your machine
 
@@ -38,6 +38,8 @@ The first command lists `nixosConfigurations.nixos-utm`. The second builds the s
 ```bash
 sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 ```
+
+On the UTM host, the Niri user session starts `clipferry` to bridge Wayland and X11. SPICE handles the clipboard exchange with macOS.
 
 After switching a remote guest, open a fresh SSH connection. If the host uses a proxy, test an HTTPS request from inside the guest.
 

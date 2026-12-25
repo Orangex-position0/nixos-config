@@ -15,7 +15,7 @@
 | [`hosts/utm/hardware-configuration.nix`](hosts/utm/hardware-configuration.nix) 和 [`hosts/utm/proxy.nix`](hosts/utm/proxy.nix) | UTM 客户机的磁盘、硬件配置和代理 |
 | [`configuration.nix`](configuration.nix) 和 [`modules/default.nix`](modules/default.nix) | 公共系统设置和模块入口 |
 | [`modules/desktop/`](modules/desktop/)、[`modules/dev/`](modules/dev/) 和 [`modules/networking/`](modules/networking/) | 桌面和输入法、开发工具以及 NetworkManager |
-| [`modules/noctalia.nix`](modules/noctalia.nix) 和 [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia 和 UTM 客户机集成 |
+| [`modules/noctalia.nix`](modules/noctalia.nix) 和 [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia 和 UTM 客户机集成，包括 Niri 会话的剪贴板桥接 |
 
 ## 适配到自己的机器
 
@@ -38,6 +38,8 @@ sudo -EH nixos-rebuild dry-activate --flake /etc/nixos#nixos-utm
 ```bash
 sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 ```
+
+在 UTM 主机中，Niri 用户会话会启动 `clipferry`，桥接 Wayland 和 X11。SPICE 负责与 macOS 交换剪贴板。
 
 远程切换后，重新建立一次 SSH 连接。如果主机使用代理，再从客户机里发起一次 HTTPS 请求。
 
