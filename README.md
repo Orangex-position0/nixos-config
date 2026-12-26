@@ -57,6 +57,8 @@ If GNU Make is missing on the VM, run `sudo -E nix shell --no-write-lock-file --
 
 The check leaves the lock file and running system as they are. Use the activation preview above when you also need to build the system and review activation changes.
 
+See the [VM maintenance guide (Chinese)](docs/vm-maintenance.md) for onboarding, post-switch checks, rollback, and UTM troubleshooting.
+
 ## Add a host
 
 Create `hosts/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep VMware-specific settings in that host's imports when adding VMware support.

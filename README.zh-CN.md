@@ -57,6 +57,8 @@ make check
 
 这项检查保留锁文件和当前运行的系统。需要构建系统并预览激活变更时，继续使用上面的模拟激活命令。
 
+[虚拟机维护指南](docs/vm-maintenance.md)包含新机接入、切换后验证、回滚和 UTM 故障排查。
+
 ## 新增主机
 
 创建 `hosts/<name>/default.nix`，导入公共 `configuration.nix`、新客户机的硬件文件，以及需要的虚拟化或代理模块。在 `flake.nix` 的 `nixosConfigurations` 下注册该主机并指定实际架构。接入 VMware 时，把 VMware 专属设置放进该主机的导入链。
