@@ -30,6 +30,5 @@ in
     clipferry
     wl-clipboard       # Wayland clipboard
     xclip              # X11 clipboard test
-    xwayland-satellite # X11 and Wayland compatible layer
   ];
 }
