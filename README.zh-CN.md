@@ -43,6 +43,20 @@ sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 
 远程切换后，重新建立一次 SSH 连接。如果主机使用代理，再从客户机里发起一次 HTTPS 请求。
 
+## 维护检查
+
+确认已安装 GNU Make，然后在仓库根目录运行：
+
+```bash
+make check
+```
+
+该目标会运行 `nix flake check --no-build`，并求值 `nixos-utm` 的系统构建表达式。检查其他已注册主机时，可传入 `NIXOS_HOST=<名称>`。如果 `/etc/nixos` 由 root 拥有，请用 `sudo -E make check`。
+
+如果虚拟机还没有 GNU Make，可在 `/etc/nixos` 运行 `sudo -E nix shell --no-write-lock-file --inputs-from . nixpkgs#gnumake -c make check`，临时使用锁定版本里的工具。
+
+这项检查保留锁文件和当前运行的系统。需要构建系统并预览激活变更时，继续使用上面的模拟激活命令。
+
 ## 新增主机
 
 创建 `hosts/<name>/default.nix`，导入公共 `configuration.nix`、新客户机的硬件文件，以及需要的虚拟化或代理模块。在 `flake.nix` 的 `nixosConfigurations` 下注册该主机并指定实际架构。接入 VMware 时，把 VMware 专属设置放进该主机的导入链。

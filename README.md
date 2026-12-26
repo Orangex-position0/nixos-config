@@ -43,6 +43,20 @@ On the UTM host, the Niri user session starts `clipferry` to bridge Wayland and 
 
 After switching a remote guest, open a fresh SSH connection. If the host uses a proxy, test an HTTPS request from inside the guest.
 
+## Maintenance checks
+
+Run the check from the repository root with GNU Make available.
+
+```bash
+make check
+```
+
+The target runs `nix flake check --no-build` and evaluates the `nixos-utm` system derivation. For another registered host, pass `NIXOS_HOST=<name>`. Use `sudo -E make check` if you are working in a root-owned `/etc/nixos` checkout.
+
+If GNU Make is missing on the VM, run `sudo -E nix shell --no-write-lock-file --inputs-from . nixpkgs#gnumake -c make check` from `/etc/nixos` to use the pinned Nixpkgs tool temporarily.
+
+The check leaves the lock file and running system as they are. Use the activation preview above when you also need to build the system and review activation changes.
+
 ## Add a host
 
 Create `hosts/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep VMware-specific settings in that host's imports when adding VMware support.
