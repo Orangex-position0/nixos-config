@@ -46,6 +46,39 @@ curl -fsS --max-time 15 -o /dev/null \
   https://example.com/
 ```
 
+## 接入整套桌面配置
+
+先按上文完成新机的 Flake 验证和系统切换，再用普通用户登录 Niri。这个仓库提供系统依赖，chezmoi 部署 Ghostty、Niri 和 Rime 的用户配置。首次接入时，在虚拟机里运行：
+
+```bash
+chezmoi init https://github.com/Orangex-position0/dotfiles.git
+
+targets=(
+  "$HOME/.config/ghostty/config.ghostty"
+  "$HOME/.config/niri/config.kdl"
+  "$HOME/.local/share/fcitx5/rime/default.custom.yaml"
+)
+chezmoi diff "${targets[@]}"
+```
+
+确认预览后，在同一个终端运行：
+
+```bash
+chezmoi apply "$HOME/.chezmoiscripts/nixos-desktop-deps.sh" "${targets[@]}"
+```
+
+依赖检查仅在 NixOS 上运行，按 Ghostty、Niri 和 Rime 列出缺项，并指向相应的 NixOS 模块。它只输出提示，随后继续应用配置。运行完整的 `chezmoi apply` 时会自动执行检查；只应用指定文件时，像上面一样显式带上检查脚本。
+
+切到 Fcitx5 的 Rime，在托盘菜单点「重新部署」。按 `Mod+T` 确认 Ghostty 能打开，在文本输入框输入 `nihk` 验证小鹤双拼，最后用 `F4` 切到雾凇全拼，输入 `nihao` 验证备用方案。两个方案都应能打出「你好」。
+
+### 只使用其中一项
+
+| 用户配置 | 依赖 |
+| --- | --- |
+| [Ghostty](https://github.com/Orangex-position0/dotfiles/blob/master/dot_config/ghostty/config.ghostty) | Ghostty、JetBrains Mono 和 LXGW WenKai Mono。UTM 上遇到 EGL 错误时，见下文的 [Ghostty 故障排查](#ghostty-打不开日志出现-egl-badmatch)。 |
+| [Niri](https://github.com/Orangex-position0/dotfiles/blob/master/dot_config/niri/config.kdl) | Niri；`Mod+T` 需要 `ghostty` 在 `PATH` 中。应用启动器、锁屏和面板快捷键分别调用 Fuzzel、swaylock 和 Noctalia。 |
+| [Rime](https://github.com/Orangex-position0/dotfiles/blob/master/dot_local/share/fcitx5/rime/default.custom.yaml) | Fcitx5、`fcitx5-rime` 和 `rime-ice`，由 [输入法模块](../modules/desktop/input-method.nix) 提供；应用后在 Rime 中重新部署。 |
+
 ## 回滚
 
 - **系统能启动，但新配置有问题**。保留 UTM 控制台，先用 `sudo nixos-rebuild list-generations` 核对上一代；确认是要恢复的版本后，运行 `sudo nixos-rebuild switch --rollback`。尤其是 SSH 故障时，从虚拟机控制台执行。

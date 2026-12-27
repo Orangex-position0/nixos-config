@@ -5,6 +5,7 @@
     alacritty          # Terminal emulator
     ghostty
     fuzzel             # Application launcher
+    swaylock
     thunar             # File manager
     firefox            # Web browser
   ];
