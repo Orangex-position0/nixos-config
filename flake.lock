@@ -1,6 +1,40 @@
 {
   "nodes": {
+    "clipway": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797064115,
+        "narHash": "sha256-YWIpKfpHYNfk7GSj+L4oROXfETP0fob/oc/1YtUryL4=",
+        "owner": "krisztianfekete",
+        "repo": "clipway",
+        "rev": "229aa7e9d99c60c83d0553829848ece4e8dbbd69",
+        "type": "github"
+      },
+      "original": {
+        "owner": "krisztianfekete",
+        "repo": "clipway",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
+      "locked": {
+        "lastModified": 1797017673,
+        "narHash": "sha256-iymC29jMV29VhmTBraYRszDg0RDEN/sXHIOt4IYfLHE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "66c57d8321982360dbdfea29dc7815778ae28b97",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
       "locked": {
         "lastModified": 1797330049,
         "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
@@ -16,7 +50,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1796840808,
         "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
@@ -31,7 +65,7 @@
     },
     "noctalia": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1797479851,
@@ -50,7 +84,8 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
+        "clipway": "clipway",
+        "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia"
       }
     }

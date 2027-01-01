@@ -5,6 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    clipway.url = "github:krisztianfekete/clipway";
   };
 
   nixConfig = {
@@ -21,7 +23,11 @@
     nixosConfigurations.nixos-vmware = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
-      modules = [ ./hosts/vmware ];
+      modules = [
+        ./hosts/vmware
+        inputs.clipway.nixosModules.default
+        { services.clipway.enable = true; }
+      ];
     };
 
     nixosConfigurations.nixos-utm = nixpkgs.lib.nixosSystem {
