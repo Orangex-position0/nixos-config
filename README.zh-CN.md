@@ -47,6 +47,8 @@ sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 
 两台 NixOS 主机都通过共享开发模块安装 Zed。编辑器设置和快捷键由 chezmoi 从 [dotfiles 仓库](https://github.com/Orangex-position0/dotfiles)部署。
 
+用 chezmoi 应用 Niri 配置后，按 `Ctrl+Space` 打开 Vicinae。
+
 ## 维护检查
 
 确认已安装 GNU Make，然后在仓库根目录运行：

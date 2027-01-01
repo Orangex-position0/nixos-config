@@ -76,7 +76,7 @@ chezmoi apply "$HOME/.chezmoiscripts/nixos-desktop-deps.sh" "${targets[@]}"
 | 用户配置 | 依赖 |
 | --- | --- |
 | [Ghostty](https://github.com/Orangex-position0/dotfiles/blob/master/dot_config/ghostty/config.ghostty) | Ghostty、JetBrains Mono 和 LXGW WenKai Mono。UTM 上遇到 EGL 错误时，见下文的 [Ghostty 故障排查](#ghostty-打不开日志出现-egl-badmatch)。 |
-| [Niri](https://github.com/Orangex-position0/dotfiles/blob/master/dot_config/niri/config.kdl) | Niri；`Mod+T` 需要 `ghostty` 在 `PATH` 中。应用启动器、锁屏和面板快捷键分别调用 Fuzzel、swaylock 和 Noctalia。 |
+| [Niri](https://github.com/Orangex-position0/dotfiles/blob/master/dot_config/niri/config.kdl) | Niri；`Mod+T` 需要 `ghostty` 在 `PATH` 中。`Ctrl+Space` 打开 Vicinae，锁屏和面板快捷键分别调用 swaylock 和 Noctalia。 |
 | [Rime](https://github.com/Orangex-position0/dotfiles/blob/master/dot_local/share/fcitx5/rime/default.custom.yaml) | Fcitx5、`fcitx5-rime` 和 `rime-ice`，由 [输入法模块](../modules/desktop/input-method.nix) 提供；应用后在 Rime 中重新部署。 |
 
 ## 回滚

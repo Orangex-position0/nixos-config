@@ -47,6 +47,8 @@ After switching a remote guest, open a fresh SSH connection. If the host uses a 
 
 Both NixOS hosts include Zed through the shared development modules. Its settings and keymap are deployed with chezmoi from the [dotfiles repository](https://github.com/Orangex-position0/dotfiles).
 
+Press `Ctrl+Space` in Niri to open Vicinae after applying the Niri configuration from chezmoi.
+
 ## Maintenance checks
 
 Run the check from the repository root with GNU Make available.
