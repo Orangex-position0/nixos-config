@@ -43,6 +43,8 @@ sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 
 远程切换后，重新建立一次 SSH 连接。如果主机使用代理，再从客户机里发起一次 HTTPS 请求。
 
+VMware 主机包含 Zed。编辑器设置和快捷键由 chezmoi 从 [dotfiles 仓库](https://github.com/Orangex-position0/dotfiles)部署。
+
 ## 维护检查
 
 确认已安装 GNU Make，然后在仓库根目录运行：

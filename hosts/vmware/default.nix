@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -8,6 +8,8 @@
   ];
 
   networking.hostName = "nixos-vmware";
+
+  environment.systemPackages = [ pkgs.zed-editor ];
 
   networking.proxy = {
     default = "http://192.168.80.1:7897";
