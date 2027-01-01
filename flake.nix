@@ -23,7 +23,7 @@
     nixosConfigurations.nixos-vmware = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
-      modules = [ ./hosts/vmware ];
+      modules = [ ./machines/nixos-vmware ];
     };
 
     nixosConfigurations.nixos-utm = nixpkgs.lib.nixosSystem {
@@ -34,7 +34,7 @@
       };
 
       modules = [
-	./hosts/utm
+	./machines/nixos-utm
       ];
     };
   };

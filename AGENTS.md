@@ -2,8 +2,8 @@
 
 ## Locate the change
 
-- Start at `flake.nix` for host registration and `hosts/<name>/default.nix` for that host's imports. `nixos-utm` is the verified `aarch64-linux` deployment.
-- Keep hostnames, hardware profiles, and proxy endpoints under `hosts/<name>/`. Import guest integrations from the corresponding host entry. Keep shared system settings in `configuration.nix` and reusable feature modules under `modules/`.
+- Start at `flake.nix` for host registration and `machines/<name>/default.nix` for that host's imports. `nixos-utm` is the verified `aarch64-linux` deployment.
+- Keep hostnames, hardware profiles, and proxy endpoints under `machines/<name>/`. Import guest integrations from the corresponding host entry. Keep shared system settings in `configuration.nix` and reusable feature modules under `modules/`.
 - Read `README.md` for deployment and host onboarding. When a change affects a documented command or capability, update `README.md` and `README.zh-CN.md` together.
 
 ## Edit and verify

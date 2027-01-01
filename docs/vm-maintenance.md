@@ -5,9 +5,9 @@
 ## 接入一台新虚拟机
 
 1. 选择与客户机架构一致的 NixOS 安装镜像。复用当前 UTM 配置时，使用 `aarch64-linux` 和 UEFI。在 UTM 设置中启用剪贴板共享。
-2. 在**新客户机**上安装 NixOS。安装并启动后，可运行 `nixos-generate-config --show-hardware-config` 查看该机的硬件配置。将生成的配置保存为 `hosts/<name>/hardware-configuration.nix`，确认根分区、EFI 分区和 swap 与新机一致。
-3. 参考 [UTM 主机入口](../hosts/utm/default.nix) 建立 `hosts/<name>/default.nix`。导入公共 [configuration.nix](../configuration.nix)、该机的硬件文件和所需的虚拟化模块，设置独立的主机名。保留新机安装时的 `system.stateVersion`。
-4. 按该机的网络情况决定是否导入代理模块。[UTM 代理配置](../hosts/utm/proxy.nix) 的地址来自当前 Mac，部署到别处时需重新确认。检查公共配置里的用户和 SSH 设置是否适合新机。
+2. 在**新客户机**上安装 NixOS。安装并启动后，可运行 `nixos-generate-config --show-hardware-config` 查看该机的硬件配置。将生成的配置保存为 `machines/<name>/hardware-configuration.nix`，确认根分区、EFI 分区和 swap 与新机一致。
+3. 参考 [UTM 主机入口](../machines/nixos-utm/default.nix) 建立 `machines/<name>/default.nix`。导入公共 [configuration.nix](../configuration.nix)、该机的硬件文件和所需的虚拟化模块，设置独立的主机名。保留新机安装时的 `system.stateVersion`。
+4. 按该机的网络情况决定是否导入代理模块。[UTM 代理配置](../machines/nixos-utm/proxy.nix) 的地址来自当前 Mac，部署到别处时需重新确认。检查公共配置里的用户和 SSH 设置是否适合新机。
 5. 在 [flake.nix](../flake.nix) 的 `nixosConfigurations` 中注册主机和实际架构。将新增且被 Flake 引用的文件加入 Git，再执行验证。Niri 快捷键和 Ghostty 用户配置可从 [chezmoi 仓库](https://github.com/Orangex-position0/dotfiles) 单独部署。
 
 [生成硬件配置](https://wiki.nixos.org/wiki/Nixos-generate-config) · [UTM 剪贴板共享](https://docs.getutm.app/settings-qemu/sharing/)
@@ -103,7 +103,7 @@ ssh -o 'ProxyCommand=/usr/bin/nc -b bridge100 %h %p' "$VM_USER@$VM_IP"
 
 ### Ghostty 打不开，日志出现 EGL BadMatch
 
-当前 UTM 虚拟显卡在默认渲染下无法创建 Ghostty 所需的 EGL 上下文。仓库在 [UTM 主机入口](../hosts/utm/default.nix) 给 UTM 版 Ghostty 单独设置 `LIBGL_ALWAYS_SOFTWARE=1`。若迁移虚拟机或更换显示设备，先重测默认渲染，再决定是否沿用这个设置。
+当前 UTM 虚拟显卡在默认渲染下无法创建 Ghostty 所需的 EGL 上下文。仓库在 [UTM 主机入口](../machines/nixos-utm/default.nix) 给 UTM 版 Ghostty 单独设置 `LIBGL_ALWAYS_SOFTWARE=1`。若迁移虚拟机或更换显示设备，先重测默认渲染，再决定是否沿用这个设置。
 
 ### Mac 收不到客户机剪贴板
 

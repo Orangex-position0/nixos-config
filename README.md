@@ -11,8 +11,8 @@ A personal NixOS Flake for a Niri and Noctalia desktop. It is a reference for re
 | Path | What it owns |
 | --- | --- |
 | [`flake.nix`](flake.nix) and [`flake.lock`](flake.lock) | Host registration, pinned inputs, and Noctalia Cachix settings |
-| [`hosts/utm/default.nix`](hosts/utm/default.nix) | The UTM hostname and module imports |
-| [`hosts/utm/hardware-configuration.nix`](hosts/utm/hardware-configuration.nix) and [`hosts/utm/proxy.nix`](hosts/utm/proxy.nix) | The UTM guest's disks, hardware profile, and proxy |
+| [`machines/nixos-utm/default.nix`](machines/nixos-utm/default.nix) | The UTM hostname and module imports |
+| [`machines/nixos-utm/hardware-configuration.nix`](machines/nixos-utm/hardware-configuration.nix) and [`machines/nixos-utm/proxy.nix`](machines/nixos-utm/proxy.nix) | The UTM guest's disks, hardware profile, and proxy |
 | [`configuration.nix`](configuration.nix) and [`modules/default.nix`](modules/default.nix) | Shared system policy and module entry point |
 | [`modules/desktop/`](modules/desktop/), [`modules/dev/`](modules/dev/), and [`modules/networking/`](modules/networking/) | Desktop and input method, development tools, and NetworkManager |
 | [`modules/noctalia.nix`](modules/noctalia.nix) and [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia and UTM guest integration, including the Niri-session clipboard bridge |
@@ -63,7 +63,7 @@ See the [VM maintenance guide (Chinese)](docs/vm-maintenance.md) for onboarding,
 
 ## Add a host
 
-Create `hosts/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep guest-specific settings in that host's imports.
+Create `machines/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep guest-specific settings in that host's imports.
 
 For changes to the repository, see [AGENTS.md](AGENTS.md) for module boundaries and validation steps. Report exposed credentials privately to the maintainer.
 

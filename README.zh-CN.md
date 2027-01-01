@@ -11,8 +11,8 @@
 | 路径 | 职责 |
 | --- | --- |
 | [`flake.nix`](flake.nix) 和 [`flake.lock`](flake.lock) | 主机注册、固定依赖版本和 Noctalia Cachix 设置 |
-| [`hosts/utm/default.nix`](hosts/utm/default.nix) | UTM 主机名和模块导入 |
-| [`hosts/utm/hardware-configuration.nix`](hosts/utm/hardware-configuration.nix) 和 [`hosts/utm/proxy.nix`](hosts/utm/proxy.nix) | UTM 客户机的磁盘、硬件配置和代理 |
+| [`machines/nixos-utm/default.nix`](machines/nixos-utm/default.nix) | UTM 主机名和模块导入 |
+| [`machines/nixos-utm/hardware-configuration.nix`](machines/nixos-utm/hardware-configuration.nix) 和 [`machines/nixos-utm/proxy.nix`](machines/nixos-utm/proxy.nix) | UTM 客户机的磁盘、硬件配置和代理 |
 | [`configuration.nix`](configuration.nix) 和 [`modules/default.nix`](modules/default.nix) | 公共系统设置和模块入口 |
 | [`modules/desktop/`](modules/desktop/)、[`modules/dev/`](modules/dev/) 和 [`modules/networking/`](modules/networking/) | 桌面和输入法、开发工具以及 NetworkManager |
 | [`modules/noctalia.nix`](modules/noctalia.nix) 和 [`modules/virtualization/utm.nix`](modules/virtualization/utm.nix) | Noctalia 和 UTM 客户机集成，包括 Niri 会话的剪贴板桥接 |
@@ -63,7 +63,7 @@ make check
 
 ## 新增主机
 
-创建 `hosts/<name>/default.nix`，导入公共 `configuration.nix`、新客户机的硬件文件，以及需要的虚拟化或代理模块。在 `flake.nix` 的 `nixosConfigurations` 下注册该主机并指定实际架构。将客户机专属设置放进对应主机的导入链。
+创建 `machines/<name>/default.nix`，导入公共 `configuration.nix`、新客户机的硬件文件，以及需要的虚拟化或代理模块。在 `flake.nix` 的 `nixosConfigurations` 下注册该主机并指定实际架构。将客户机专属设置放进对应主机的导入链。
 
 修改仓库时，参见 [AGENTS.md](AGENTS.md) 了解模块边界和验收步骤。如发现凭据泄露，请私下联系维护者。
 
