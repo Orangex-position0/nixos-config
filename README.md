@@ -43,7 +43,7 @@ On the UTM host, the Niri user session starts `clipferry` to bridge Wayland and 
 
 After switching a remote guest, open a fresh SSH connection. If the host uses a proxy, test an HTTPS request from inside the guest.
 
-The VMware host includes Zed. Its settings and keymap are deployed with chezmoi from the [dotfiles repository](https://github.com/Orangex-position0/dotfiles).
+Both NixOS hosts include Zed through the shared development modules. Its settings and keymap are deployed with chezmoi from the [dotfiles repository](https://github.com/Orangex-position0/dotfiles).
 
 ## Maintenance checks
 
