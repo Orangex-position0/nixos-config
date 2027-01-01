@@ -4,7 +4,7 @@
 
 A personal NixOS Flake for a Niri and Noctalia desktop. It is a reference for readers who want to reuse desktop and development modules across machines while keeping hardware and networking settings local to each host.
 
-**Verified host:** `nixos-utm`, an `aarch64-linux` guest running in UTM on Apple Silicon macOS. Flake discovery, dry activation, and system activation passed on this guest. A fresh SSH login and HTTPS requests through the host's Clash Verge proxy also succeeded. VMware is a future target.
+**Verified hosts.** `nixos-utm` runs on Apple Silicon macOS in UTM (`aarch64-linux`). Flake discovery, dry activation, system activation, SSH, and HTTPS through the Mac Clash Verge proxy were verified. `nixos-vmware` runs on Windows in VMware (`x86_64-linux`). Boot, Niri, HTTPS through the Windows Clash Verge proxy after reboot, and bidirectional plain-text clipboard sharing through Clipway were verified.
 
 ## Read the configuration
 
@@ -51,7 +51,7 @@ Run the check from the repository root with GNU Make available.
 make check
 ```
 
-The target runs `nix flake check --no-build` and evaluates the `nixos-utm` system derivation. For another registered host, pass `NIXOS_HOST=<name>`. Use `sudo -E make check` if you are working in a root-owned `/etc/nixos` checkout.
+The target runs `nix flake check --no-build` and evaluates the `nixos-utm` system derivation. For VMware, run `make check NIXOS_HOST=nixos-vmware`. GitHub Actions evaluates both hosts on runners that match their architectures. Use `sudo -E make check` if you are working in a root-owned `/etc/nixos` checkout.
 
 If GNU Make is missing on the VM, run `sudo -E nix shell --no-write-lock-file --inputs-from . nixpkgs#gnumake -c make check` from `/etc/nixos` to use the pinned Nixpkgs tool temporarily.
 
@@ -61,7 +61,7 @@ See the [VM maintenance guide (Chinese)](docs/vm-maintenance.md) for onboarding,
 
 ## Add a host
 
-Create `hosts/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep VMware-specific settings in that host's imports when adding VMware support.
+Create `hosts/<name>/default.nix` and import the shared `configuration.nix`, the new guest's hardware file, and any host-specific virtualization or proxy modules. Register the host under `nixosConfigurations` in `flake.nix` with the guest's actual architecture. Keep guest-specific settings in that host's imports.
 
 For changes to the repository, see [AGENTS.md](AGENTS.md) for module boundaries and validation steps. Report exposed credentials privately to the maintainer.
 

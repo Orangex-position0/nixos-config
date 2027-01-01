@@ -1,6 +1,6 @@
 # NixOS 虚拟机维护
 
-本页以 Apple Silicon Mac 上的 UTM/QEMU 客户机 `nixos-utm`（`aarch64-linux`）为准。它使用 Niri、Noctalia 和 SPICE。Windows 上的 VMware 是待接入目标。
+本页以 Apple Silicon Mac 上的 UTM/QEMU 客户机 `nixos-utm`（`aarch64-linux`）为准。它使用 Niri、Noctalia 和 SPICE。Windows 上的 VMware 客户机 `nixos-vmware`（`x86_64-linux`）使用 Niri 和 Clipway。
 
 ## 接入一台新虚拟机
 
@@ -116,10 +116,8 @@ systemctl --user is-active clipferry.service
 
 `clipferry` 在 [UTM 虚拟化模块](../modules/virtualization/utm.nix) 中定义，负责 Wayland 与 X11 的桥接；SPICE 负责客户机与 Mac 的交换。首次切换后，如果已登录的 Niri 会话中服务仍为 `inactive`，可运行 `systemctl --user start clipferry.service`，然后重测。若 X11 应用能复制到 Mac、Wayland 应用不能，优先检查 `clipferry`；若两者都失败，再检查 UTM 的剪贴板共享、SPICE 服务和客户机桌面会话。可用 `journalctl --user -u clipferry.service -n 30 --no-pager` 查看用户服务日志。
 
-## Windows + VMware 接入清单
+## Windows + VMware 验证
 
-- [ ] 确认 VMware 产品、宿主机 CPU 和客户机架构，选择匹配的镜像。
-- [ ] 在 VMware 客户机生成硬件配置，核对磁盘、EFI、网卡、DHCP 和显示设备。
-- [ ] 建立 `hosts/vmware/` 主机入口，注册独立的 Flake 输出，加入所需的 VMware 来宾工具。根据该机网络决定是否配置代理。
-- [ ] 先验证来宾工具上的窗口缩放、图形加速和剪贴板，再决定是否需要软件渲染或额外桥接。
-- [ ] 完成 Flake 检查、系统求值和模拟激活，在实机上验证启动、SSH、Niri、Ghostty 和与 Windows 的双向复制。
+- 已验证 UEFI 启动、Niri 登录，以及重启后通过 Windows 上的 Clash Verge 访问 HTTPS。
+- VMware 的「客户机隔离」启用复制粘贴后，在 Niri 会话中运行 `systemctl --user is-active clipway.service`。服务正常时，从 Windows 复制一段纯文本到 Ghostty，再复制另一段文本到 Windows，分别验证两个方向。
+- 仓库中的 `make check NIXOS_HOST=nixos-vmware` 用于求值系统配置。更新 VMware 或 Clipway 后，在客户机里重新验证 Niri 和剪贴板。

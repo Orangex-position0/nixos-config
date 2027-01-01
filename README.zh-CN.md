@@ -4,7 +4,7 @@
 
 这是一套使用 Niri 和 Noctalia 的个人 NixOS Flake，可供希望跨主机复用桌面和开发模块、独立管理每台主机的硬件与网络设置的读者参考。
 
-**已验证的主机**为 `nixos-utm`，运行在 Apple Silicon macOS 的 UTM 中，架构为 `aarch64-linux`。已完成 Flake 检查、模拟激活和正式切换，也验证了新建 SSH 会话以及通过宿主机 Clash Verge 代理访问 HTTPS。VMware 是未来的扩展目标。
+**已验证的主机**包括 `nixos-utm` 和 `nixos-vmware`。UTM 主机运行在 Apple Silicon macOS 上，架构为 `aarch64-linux`，已验证 Flake 检查、模拟激活、系统切换、SSH 和通过 Mac 上的 Clash Verge 访问 HTTPS。VMware 主机运行在 Windows 上，架构为 `x86_64-linux`，已验证启动、Niri、重启后通过 Windows 上的 Clash Verge 访问 HTTPS，以及通过 Clipway 双向复制纯文本。
 
 ## 从哪里读起
 
@@ -51,7 +51,7 @@ sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 make check
 ```
 
-该目标会运行 `nix flake check --no-build`，并求值 `nixos-utm` 的系统构建表达式。检查其他已注册主机时，可传入 `NIXOS_HOST=<名称>`。如果 `/etc/nixos` 由 root 拥有，请用 `sudo -E make check`。
+该目标会运行 `nix flake check --no-build`，并求值 `nixos-utm` 的系统构建表达式。检查 VMware 时，运行 `make check NIXOS_HOST=nixos-vmware`。GitHub Actions 在对应架构的 runner 上分别求值两台主机。如果 `/etc/nixos` 由 root 拥有，请用 `sudo -E make check`。
 
 如果虚拟机还没有 GNU Make，可在 `/etc/nixos` 运行 `sudo -E nix shell --no-write-lock-file --inputs-from . nixpkgs#gnumake -c make check`，临时使用锁定版本里的工具。
 
@@ -61,7 +61,7 @@ make check
 
 ## 新增主机
 
-创建 `hosts/<name>/default.nix`，导入公共 `configuration.nix`、新客户机的硬件文件，以及需要的虚拟化或代理模块。在 `flake.nix` 的 `nixosConfigurations` 下注册该主机并指定实际架构。接入 VMware 时，把 VMware 专属设置放进该主机的导入链。
+创建 `hosts/<name>/default.nix`，导入公共 `configuration.nix`、新客户机的硬件文件，以及需要的虚拟化或代理模块。在 `flake.nix` 的 `nixosConfigurations` 下注册该主机并指定实际架构。将客户机专属设置放进对应主机的导入链。
 
 修改仓库时，参见 [AGENTS.md](AGENTS.md) 了解模块边界和验收步骤。如发现凭据泄露，请私下联系维护者。
 
