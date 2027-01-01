@@ -23,11 +23,7 @@
     nixosConfigurations.nixos-vmware = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/vmware
-        inputs.clipway.nixosModules.default
-        { services.clipway.enable = true; }
-      ];
+      modules = [ ./hosts/vmware ];
     };
 
     nixosConfigurations.nixos-utm = nixpkgs.lib.nixosSystem {

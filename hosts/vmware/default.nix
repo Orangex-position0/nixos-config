@@ -1,7 +1,10 @@
+{ inputs, ... }:
+
 {
   imports = [
     ../../configuration.nix
     ./hardware-configuration.nix
+    inputs.clipway.nixosModules.default
   ];
 
   networking.hostName = "nixos-vmware";
@@ -12,4 +15,5 @@
   };
 
   virtualisation.vmware.guest.enable = true;
+  services.clipway.enable = true;
 }
