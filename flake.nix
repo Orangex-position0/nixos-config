@@ -19,23 +19,19 @@
     ];
   };
 
-  outputs = inputs@{ self, nixpkgs, ... }: {
-    nixosConfigurations.nixos-vmware = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [ ./machines/nixos-vmware ];
-    };
-
-    nixosConfigurations.nixos-utm = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-
-      specialArgs = {
-        inherit inputs;
+  outputs = inputs:
+    let
+      mkNixosSystem = import ./lib/mksystem.nix { inherit inputs; };
+    in
+    {
+      nixosConfigurations.nixos-vmware = mkNixosSystem {
+        system = "x86_64-linux";
+        machineModule = ./machines/nixos-vmware;
       };
 
-      modules = [
-	./machines/nixos-utm
-      ];
+      nixosConfigurations.nixos-utm = mkNixosSystem {
+        system = "aarch64-linux";
+        machineModule = ./machines/nixos-utm;
+      };
     };
-  };
 }
