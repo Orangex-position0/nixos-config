@@ -49,6 +49,8 @@ Both NixOS hosts include Zed through the shared development modules. Its setting
 
 Press `Ctrl+Space` in Niri to open Vicinae after applying the Niri configuration from chezmoi.
 
+Both NixOS hosts install the official ChatGPT Desktop app from Nixpkgs. Open ChatGPT from the application launcher and sign in.
+
 ## Maintenance checks
 
 Run the check from the repository root with GNU Make available.

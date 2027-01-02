@@ -49,6 +49,8 @@ sudo -EH nixos-rebuild switch --flake /etc/nixos#nixos-utm
 
 用 chezmoi 应用 Niri 配置后，按 `Ctrl+Space` 打开 Vicinae。
 
+两台 NixOS 主机都通过 Nixpkgs 安装官方 ChatGPT Desktop。在应用启动器中打开 ChatGPT 并登录即可使用。
+
 ## 维护检查
 
 确认已安装 GNU Make，然后在仓库根目录运行：
